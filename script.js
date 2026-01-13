@@ -1,13 +1,195 @@
+// SCRIPT POUR L'AFFICHAGE DES INPUT EN DIRECT
 const inputs = document.querySelectorAll(".cv-input");
-
 inputs.forEach((input) => {
   input.addEventListener("input", () => {
     const fieldName = input.id.replace("Input", "");
-
     const previewElement = document.getElementById(`${fieldName}Preview`);
-
     if (previewElement) {
       previewElement.textContent = input.value;
     }
   });
 });
+
+// GESTION DES EXPÉRIENCES
+let experiences = [];
+const experienceList = document.querySelector(".experienceList");
+
+function renderExperiences() {
+  if (!experienceList) return;
+  experienceList.innerHTML = "";
+
+  experiences.forEach((exp) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <div>
+            <strong>${exp.poste}</strong> chez <em>${exp.entreprise}</em> (${exp.periode})
+        </div>
+        <button type="button" onclick="supprimerExp(${exp.id})">Supprimer</button>`;
+    experienceList.appendChild(li);
+  });
+  document.getElementById("experienceData").value = JSON.stringify(experiences);
+}
+
+window.supprimerExp = function (id) {
+  experiences = experiences.filter((exp) => exp.id !== id);
+  renderExperiences();
+};
+
+document.querySelector(".addExperience").addEventListener("click", (e) => {
+  e.preventDefault();
+  const nouvelleExp = {
+    id: Date.now(),
+    poste: document.getElementById("intituleInput").value,
+    entreprise: document.getElementById("entrepriseInput").value,
+    periode: document.getElementById("periodeInput").value,
+    description: document.getElementById("poste-descriptInput").value,
+  };
+  if (nouvelleExp.poste === "") return alert("Veuillez compléter l'intitulé");
+  experiences.push(nouvelleExp);
+  renderExperiences();
+  [
+    "intituleInput",
+    "entrepriseInput",
+    "periodeInput",
+    "poste-descriptInput",
+  ].forEach((id) => (document.getElementById(id).value = ""));
+});
+
+// GESTION DES FORMATIONS
+let formations = [];
+
+function renderFormations() {
+  const formationList = document.querySelector(".formationList");
+  if (!formationList) return;
+  formationList.innerHTML = "";
+
+  formations.forEach((form) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <div>
+            <strong>${form.diplome}</strong> - ${form.etablissement} (${form.annee})
+        </div>
+        <button type="button" onclick="supprimerForm(${form.id})">Supprimer</button>`;
+    formationList.appendChild(li);
+  });
+  document.getElementById("formationData").value = JSON.stringify(formations);
+}
+
+window.supprimerForm = function (id) {
+  formations = formations.filter((f) => f.id !== id);
+  renderFormations();
+};
+
+document.querySelector(".addFormation").addEventListener("click", (e) => {
+  e.preventDefault();
+  const nouvelleForm = {
+    id: Date.now(),
+    diplome: document.getElementById("diplomeInput").value,
+    etablissement: document.getElementById("etablissementInput").value,
+    annee: document.getElementById("anneeInput").value,
+    mention: document.getElementById("mentionInput").value,
+  };
+  if (nouvelleForm.diplome === "") return alert("Veuillez saisir un diplôme");
+  formations.push(nouvelleForm);
+  renderFormations();
+  ["diplomeInput", "etablissementInput", "anneeInput", "mentionInput"].forEach(
+    (id) => (document.getElementById(id).value = "")
+  );
+});
+
+// GESTION LOISIRS
+
+let loisirs = [];
+
+function renderLoisirs() {
+  const loisirList = document.querySelector(".loisirList");
+  if (!loisirList) return;
+  loisirList.innerHTML = "";
+
+  loisirs.forEach((l) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <span>${l.nom}</span>
+        <button type="button" onclick="supprimerLoisir(${l.id})">Supprimer</button>
+    `;
+    loisirList.appendChild(li);
+  });
+
+  const loisirDataInput = document.getElementById("loisirData");
+  if (loisirDataInput) {
+    loisirDataInput.value = JSON.stringify(loisirs);
+  }
+}
+
+window.supprimerLoisir = function (id) {
+  loisirs = loisirs.filter((l) => l.id !== id);
+  renderLoisirs();
+};
+
+const addLoisirButton = document.querySelector(".addLoisir");
+if (addLoisirButton) {
+  addLoisirButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("loisirInput");
+
+    if (input.value.trim() === "") return alert("Veuillez saisir un loisir");
+
+    const nouveauLoisir = {
+      id: Date.now(),
+      nom: input.value,
+    };
+
+    loisirs.push(nouveauLoisir);
+    renderLoisirs();
+    input.value = "";
+  });
+}
+
+// GESTION COMPETENCES
+
+let competences = [];
+
+function renderCompetences() {
+  const competenceList = document.querySelector(".competenceList");
+  if (!competenceList) return;
+  competenceList.innerHTML = "";
+
+  competences.forEach((c) => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <span>${c.nom}</span>
+        <button type="button" onclick="supprimerCompetence(${c.id})">Supprimer</button>
+    `;
+    competenceList.appendChild(li);
+  });
+
+  const competenceDataInput = document.getElementById("competenceData");
+  if (competenceDataInput) {
+    competenceDataInput.value = JSON.stringify(competences);
+  }
+}
+
+window.supprimerCompetence = function (id) {
+  competences = competences.filter((c) => c.id !== id);
+  renderCompetences();
+};
+
+const addCompetenceButton = document.querySelector(".addCompetence");
+if (addCompetenceButton) {
+  addCompetenceButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("competenceInput");
+
+    if (input.value.trim() === "")
+      return alert("Veuillez saisir un compétence");
+
+    const nouvelleCompetence = {
+      id: Date.now(),
+      nom: input.value,
+    };
+
+    competences.push(nouvelleCompetence);
+    renderCompetences();
+    input.value = "";
+  });
+}

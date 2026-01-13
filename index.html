@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <title>Générateur de CV</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <form action="export.php" method="POST">
+  <body class="text-center">
+    <form action="export.php" method="POST" class="w-50">
       <div>
         <label for="nom">Nom</label>
         <input
@@ -14,7 +18,6 @@
           id="nomInput"
           name="nom"
           placeholder="Nom"
-          required
         />
       </div>
       <div>
@@ -25,20 +28,6 @@
           id="prenomInput"
           name="prenom"
           placeholder="Prénom"
-          required
-        />
-      </div>
-      <div>
-        <label for="age">Age</label>
-        <input
-          class="cv-input"
-          type="number"
-          id="ageInput"
-          name="age"
-          placeholder="Age"
-          min="10"
-          max="99"
-          required
         />
       </div>
       <div>
@@ -49,7 +38,6 @@
           id="telInput"
           name="tel"
           placeholder="Tél"
-          required
         />
       </div>
       <div>
@@ -60,7 +48,6 @@
           id="emailInput"
           name="email"
           placeholder="Email"
-          required
         />
       </div>
       <div>
@@ -71,7 +58,6 @@
           id="adresseInput"
           name="adresse"
           placeholder="Adresse"
-          required
         />
       </div>
       <div>
@@ -81,30 +67,30 @@
           id="presentationInput"
           name="presentation"
           placeholder="Parlez de vous en quelques lignes..."
-          required
         ></textarea>
       </div>
       <div>
-        <label for="competences">Compétences</label>
-        <textarea
-          class="cv-input"
-          id="competencesInput"
-          name="competences"
-          placeholder="Vos competences(liste)"
-          required
-        ></textarea>
+        <label for="competenceInput">Compétences</label>
+        <input
+          type="text"
+          id="competenceInput"
+          placeholder="Ex: Autonome, appliquer..."
+        />
+        <input type="hidden" name="competenceData" id="competenceData" />
+        <button type="button" class="addCompetence">Ajouter</button>
       </div>
       <div>
-        <label for="loisirs">Centres d'intérêt</label>
-        <textarea
-          class="cv-input"
-          id="loisirsInput"
-          name="loisirs"
-          placeholder="Vos loisirs(liste)"
-          required
-        ></textarea>
+        <label for="loisirInput">Centre d'intérêt</label>
+        <input
+          type="text"
+          id="loisirInput"
+          placeholder="Ex: Lecture, Sport..."
+        />
+        <input type="hidden" name="loisirData" id="loisirData" />
+        <button type="button" class="addLoisir">Ajouter</button>
       </div>
-      <div>
+      <div class="formation-form-container">
+        <input type="hidden" name="formationData" id="formationData" />
         <h3>Formation</h3>
         <div>
           <label for="diplome">Diplôme</label>
@@ -146,69 +132,122 @@
             placeholder="Mention"
           />
         </div>
+        <button type="button" class="addFormation">Ajouter la formation</button>
       </div>
-      <div>
+      <div class="experience-form-container">
+        <input type="hidden" name="experienceData" id="experienceData" />
         <h3>Experiences professionnelles</h3>
         <div>
-          <label for="intitule">Intitulé</label>
+          <label for="intituleInput">Intitulé</label>
           <input
-            class="cv-input"
+            class="cv-input experienceInfo"
             type="text"
             id="intituleInput"
-            name="intitule"
-            placeholder="Intitule"
+            placeholder="Intitulé"
           />
         </div>
         <div>
-          <label for="entreprise">Entreprise</label>
+          <label for="entrepriseInput">Entreprise</label>
           <input
-            class="cv-input"
+            class="cv-input experienceInfo"
             type="text"
             id="entrepriseInput"
-            name="entreprise"
             placeholder="Entreprise"
           />
         </div>
         <div>
-          <label for="periode">Période</label>
+          <label for="periodeInput">Période</label>
           <input
-            class="cv-input"
-            type="number"
+            class="cv-input experienceInfo"
+            type="text"
             id="periodeInput"
-            name="periode"
-            placeholder="Période"
+            placeholder="Ex: 2022 - 2024"
           />
         </div>
         <div>
-          <label for="poste-descript">Descriptif du poste</label>
+          <label for="poste-descriptInput">Descriptif du poste</label>
           <input
-            class="cv-input"
+            class="cv-input experienceInfo"
             type="text"
             id="poste-descriptInput"
-            name="poste-descript"
             placeholder="Descriptif du poste"
           />
         </div>
+        <button type="button" class="addExperience">
+          Ajouter l'expérience
+        </button>
       </div>
-
       <button type="submit">Télécharger en PDF</button>
     </form>
 
     <hr />
 
-    <div
-      id="cv-preview"
-      style="border: 1px solid #000; padding: 20px; width: 300px"
-    >
-      <h1>CV de <span id="nomPreview">(Nom)</span></h1>
-      <h1>CV de <span id="prenomPreview">(Prénom)</span></h1>
-      <h1>CV de <span id="agePreview">(Age)</span></h1>
-      <h1>CV de <span id="emailPreview">(Email)</span></h1>
-      <h1>CV de <span id="adressePreview">(Adresse)</span></h1>
-      <h1>CV de <span id="telPreview">(Tel)</span></h1>
-      <h1>CV de <span id="presentationPreview">(presentation)</span></h1>
-    </div>
+    <table>
+      <tbody>
+        <tr>
+          <td>
+            <div>
+              <h2>Contact</h2>
+              <ul>
+                <li id="telPreview">(Tél)</li>
+                <li id="emailPreview">(Email)</li>
+                <li id="adressePreview">(Adresse)</li>
+              </ul>
+            </div>
+            <div>
+              <h2>Compétences</h2>
+              <ul class="competenceList">
+                <li>(Compétence)</li>
+                <li>(Compétence)</li>
+                <li>(Compétence)</li>
+              </ul>
+            </div>
+            <div>
+              <h2>Centres d'intérêt</h2>
+              <ul class="loisirList">
+                <li>(Loisir)</li>
+                <li>(Loisir)</li>
+                <li>(Loisir)</li>
+              </ul>
+            </div>
+          </td>
+          <td>
+            <div>
+              <h1>
+                <span id="prenomPreview">(Prénom)</span>
+                <span id="nomPreview">(Nom)</span>
+              </h1>
+              <div>
+                <h2>Profil</h2>
+                <p id="presentationPreview">(Paragraphe de présentation)</p>
+              </div>
 
+              <div>
+                <h2>Formations</h2>
+                <div>
+                  <ul class="formationList">
+                    <li>Diplome - Etablissement (Année)</li>
+                    <li>Diplome - Etablissement (Année)</li>
+                    <li>Diplome - Etablissement (Année)</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h2>Experiences professionnelles</h2>
+                <div>
+                  <ul class="experienceList">
+                    <li>Poste - Entreprise (Période)</li>
+                    <li>Poste - Entreprise (Période)</li>
+                    <li>Poste - Entreprise (Période)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
     <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
