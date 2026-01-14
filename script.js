@@ -193,3 +193,27 @@ if (addCompetenceButton) {
     input.value = "";
   });
 }
+
+// GESTION DE LA TAILLE DU RENDU E FORMAT A4
+
+function scaleCV() {
+  const preview = document.getElementById("cv-preview");
+  const wrapper = document.getElementById("wrapper");
+
+  const a4Width = preview.offsetWidth;
+
+  const availableWidth = window.innerWidth - 40;
+
+  if (availableWidth < a4Width) {
+    const scale = availableWidth / a4Width;
+    preview.style.transform = `scale(${scale})`;
+
+    wrapper.style.height = 297 * scale + "mm";
+  } else {
+    preview.style.transform = `scale(1)`;
+    wrapper.style.height = "auto";
+  }
+}
+
+window.addEventListener("resize", scaleCV);
+window.onload = scaleCV;
