@@ -9,9 +9,10 @@
     />
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body class="d-flex flex-column justify-content-center align-items-center">
+  <body class="d-flex flex-column flex-lg-row justify-content-center justify-content-lg-evenly align-items-center" style="background-color: #F0EBD8;">
+    <div>
     <header
-      style="height: 8vh; width: 100%; background-color: #004BA8;"
+      style="height: 120px; width: 100%; background-color: #004BA8;"
       class="d-flex justify-content-center align-items-center"
     >
       <h1 style="color: white;font-weight: 800;font-size: 55px;">Générateur de cv</h1>
@@ -19,13 +20,15 @@
     <form
       action="export.php"
       method="POST"
-      class="w-100"
-      style="background-color: #F0EBD8;color: #3E78B2; font-size: 30px; font-weight: 700;"
+      class="w-100 d-flex flex-column align-items-center "
+      style="background-color: #F0EBD8;color: #3E78B2; font-size: 30px; font-weight: 700;padding: 5vh 0;"
     >
-    <div class="d-flex flex-column align-items-center justify-content-center gap-3 py-2">
+    <div class="d-flex flex-column justify-content-start gap-4 py-2">
+      <h3 style="font-size: 50px;font-weight: 700; color: #4A525A;">Informations Personnelles</h3>
       <div>
         <label for="nom">Nom</label>
         <input
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           type="text"
           id="nomInput"
@@ -35,7 +38,8 @@
       </div>
       <div>
         <label for="prenom">Prénom</label>
-        <input
+        <input 
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           type="text"
           id="prenomInput"
@@ -46,6 +50,7 @@
       <div>
         <label for="tel">Tél</label>
         <input
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           type="number"
           id="telInput"
@@ -56,6 +61,7 @@
       <div>
         <label for="email">Email</label>
         <input
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           type="text"
           id="emailInput"
@@ -66,6 +72,7 @@
       <div>
         <label for="adresse">Adresse</label>
         <input
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           type="text"
           id="adresseInput"
@@ -76,6 +83,7 @@
       <div class="d-flex flex-row align-items-start gap-2">
         <label for="presentation">Présentation</label>
         <textarea
+          style="padding: 0 10px; border-radius: 15px;"
           class="cv-input"
           id="presentationInput"
           name="presentation"
@@ -85,25 +93,27 @@
       <div>
         <label for="competenceInput">Compétences</label>
         <input
+          style="padding: 0 10px; border-radius: 15px;"
           type="text"
           id="competenceInput"
           placeholder="Autonome, appliquer..."
         />
         <input type="hidden" name="competenceData" id="competenceData" />
-        <button type="button" class="addCompetence">Ajouter</button>
+        <button type="button" class="addCompetence" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;padding: 0 30px;">Ajouter</button>
       </div>
       <div>
         <label for="loisirInput">Centre d'intérêt</label>
-        <input type="text" id="loisirInput" placeholder="Lecture, Sport..." />
+        <input type="text" id="loisirInput" placeholder="Lecture, Sport..."   style="padding: 0 10px; border-radius: 15px;"/>
         <input type="hidden" name="loisirData" id="loisirData" />
-        <button type="button" class="addLoisir">Ajouter</button>
+        <button type="button" class="addLoisir" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;padding: 0 30px;">Ajouter</button>
       </div>
       <div class="formation-form-container d-flex flex-column gap-2">
-        <input type="hidden" name="formationData" id="formationData" />
-        <h3>Formation</h3>
+        <input type="hidden" name="formationData" id="formationData"   style="padding: 0 10px; border-radius: 15px;"/>
+        <h3 style="font-size: 50px;font-weight: 700; color: #4A525A;padding: 40px 0 10px 0;">Formation</h3>
         <div>
           <label for="diplome">Diplôme</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input"
             type="text"
             id="diplomeInput"
@@ -114,6 +124,7 @@
         <div>
           <label for="etablissement">Etablissement</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input"
             type="text"
             id="etablissementInput"
@@ -124,6 +135,7 @@
         <div>
           <label for="annee">Année d'obtention</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input"
             type="number"
             id="anneeInput"
@@ -134,6 +146,7 @@
         <div>
           <label for="mention">Mention</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input"
             type="text"
             id="mentionInput"
@@ -141,14 +154,15 @@
             placeholder="Bien"
           />
         </div>
-        <button type="button" class="addFormation" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;padding: 0 10px; width: 200px;">Ajouter la formation</button>
+        <button type="button" class="addFormation" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;">Ajouter la formation</button>
       </div>
       <div class="experience-form-container d-flex flex-column gap-2">
-        <input type="hidden" name="experienceData" id="experienceData" />
-        <h3>Experiences professionnelles</h3>
+        <input type="hidden" name="experienceData" id="experienceData"   style="padding: 0 10px; border-radius: 15px;"/>
+        <h3 style="font-size: 50px;font-weight: 700; color: #4A525A;">Experiences professionnelles</h3>
         <div>
           <label for="intituleInput">Intitulé</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input experienceInfo"
             type="text"
             id="intituleInput"
@@ -158,6 +172,7 @@
         <div>
           <label for="entrepriseInput">Entreprise</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input experienceInfo"
             type="text"
             id="entrepriseInput"
@@ -167,6 +182,7 @@
         <div>
           <label for="periodeInput">Période</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input experienceInfo"
             type="text"
             id="periodeInput"
@@ -176,6 +192,7 @@
         <div>
           <label for="poste-descriptInput">Descriptif du poste</label>
           <input
+            style="padding: 0 10px; border-radius: 15px;"
             class="cv-input experienceInfo"
             type="text"
             id="poste-descriptInput"
@@ -184,19 +201,21 @@
         </input>
         </div>
 
-        <button type="button" class="addExperience" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;padding: 0 10px; width: 200px;">
+        <button type="button" class="addExperience" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700;">
           Ajouter l'expérience
         </button>
       </div>
-      <button type="submit" class="w-50">Télécharger en PDF</button>
+      <button type="submit" style="color: white; background-color: #004BA8; border: none; border-radius: 15px; font-weight: 700; padding: 0 30px;">Télécharger en PDF</button>
       </div>
     </form>
+    </div>
 
     <hr />
 
     <div
       id="wrapper"
       style="
+      margin-bottom: 8vh;
         background: #525659;
         display: flex;
         justify-content: center;
@@ -276,6 +295,10 @@
         <tr>
           <td>
             <ul class="experienceList" style="padding-left: 20px;">
+              <li style="margin-bottom: 10px;">Poste - Entreprise (Période)</li>
+              <li style="margin-bottom: 10px;">Poste - Entreprise (Période)</li>
+              <li style="margin-bottom: 10px;">Poste - Entreprise (Période)</li>
+
     </div>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
