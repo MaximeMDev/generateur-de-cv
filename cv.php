@@ -20,7 +20,7 @@
                 <div style="text-align: center; margin-bottom: 20px;">
                     <?php if (!empty($_POST['photoBase64'])): ?>
                         <img src="<?php echo $_POST['photoBase64']; ?>"
-                            style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                            style="width: 150px; height: 150px; border-radius: 50%;">
                     <?php endif; ?>
                 </div>
 

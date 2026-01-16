@@ -24,7 +24,7 @@
     </header>
 
     <main
-      class="d-flex flex-column flex-lg-row justify-content-lg-evenly align-items-center gap-5"
+      class="d-flex flex-column flex-lg-row justify-content-lg-evenly align-items-center gap-5 w-100"
     >
       <div class="w-lg-50">
         <form
@@ -32,97 +32,153 @@
           method="POST"
           class="container d-flex flex-column align-items-center"
           style="
-            background-color: #f0ebd8;
+            background-color: #ccc;
             color: #3e78b2;
             font-size: 20px;
             font-weight: 700;
             padding: 5vh 0;
+            border: 1px white solid;
+            border-radius: 5px;
+            padding: 30px;
+            margin: 30px;
           "
         >
-          <div class="d-flex flex-column justify-content-start gap-4 py-2">
+          <div
+            class="d-flex flex-column justify-content-start align-items-center gap-4 py-2"
+          >
             <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
               Informations Personnelles
             </h3>
 
-            <div>
-              <label for="nomInput">Nom</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                type="text"
-                id="nomInput"
-                name="nom"
-                placeholder="Doe"
-              />
+            <div
+              class="d-flex flex-row justify-content-evenly align-items-evenly gap-5"
+            >
+              <div class="d-flex flex-column">
+                <label for="nomInput">Nom</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  class="cv-input"
+                  type="text"
+                  id="nomInput"
+                  name="nom"
+                  placeholder="Doe"
+                />
+              </div>
+              <div class="d-flex flex-column">
+                <label for="prenomInput">Prénom</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  class="cv-input"
+                  type="text"
+                  id="prenomInput"
+                  name="prenom"
+                  placeholder="John"
+                />
+              </div>
             </div>
 
-            <div>
-              <label for="prenomInput">Prénom</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                type="text"
-                id="prenomInput"
-                name="prenom"
-                placeholder="John"
-              />
+            <div class="d-flex flex-row gap-5">
+              <div class="d-flex flex-column">
+                <label for="telInput">Tél</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  class="cv-input"
+                  type="text"
+                  id="telInput"
+                  name="tel"
+                  placeholder="06 02 03 04 05"
+                />
+              </div>
+              <div class="d-flex flex-column">
+                <label for="adresseInput">Adresse</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  class="cv-input"
+                  type="text"
+                  id="adresseInput"
+                  name="adresse"
+                  placeholder="Lille 59000"
+                />
+              </div>
             </div>
 
-            <div>
-              <label for="telInput">Tél</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                type="text"
-                id="telInput"
-                name="tel"
-                placeholder="06 02 03 04 05"
-              />
+            <div class="d-flex flex-row gap-5 w-100">
+              <div class="d-flex flex-column w-100">
+                <label for="emailInput">Email</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  class="cv-input"
+                  type="email"
+                  id="emailInput"
+                  name="email"
+                  placeholder="johndoe@gmail.com"
+                />
+              </div>
             </div>
 
-            <div>
-              <label for="emailInput">Email</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                type="email"
-                id="emailInput"
-                name="email"
-                placeholder="johndoe@gmail.com"
-              />
+            <div
+              class="d-flex flex-row align-items-start justify-content-start gap-2 w-100"
+            >
+              <div class="d-flex flex-column w-100">
+                <label for="presentationInput">Présentation</label>
+                <textarea
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 120px;
+                    width: 100%;
+                    border: none;
+                  "
+                  class="cv-input"
+                  id="presentationInput"
+                  name="presentation"
+                  placeholder="Je m'appelle John Doe, je suis..."
+                ></textarea>
+              </div>
             </div>
 
-            <div>
-              <label for="adresseInput">Adresse</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                type="text"
-                id="adresseInput"
-                name="adresse"
-                placeholder="Lille 59000"
-              />
-            </div>
-
-            <div class="d-flex flex-row align-items-start gap-2">
-              <label for="presentationInput">Présentation</label>
-              <textarea
-                style="padding: 0 10px; border-radius: 15px"
-                class="cv-input"
-                id="presentationInput"
-                name="presentation"
-                placeholder="Je m'appelle John Doe, je suis..."
-              ></textarea>
-            </div>
-
-            <div>
-              <label for="competenceInput">Compétences</label>
-              <input
-                style="padding: 0 10px; border-radius: 15px"
-                type="text"
-                id="competenceInput"
-                placeholder="Autonome, appliqué..."
-              />
+            <div
+              class="d-flex flex-row justify-content-start gap-5 align-items-end w-100"
+            >
+              <div class="d-flex flex-column">
+                <label for="competenceInput">Compétences</label>
+                <input
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                  type="text"
+                  id="competenceInput"
+                  placeholder="Autonome, appliqué..."
+                />
+              </div>
               <input type="hidden" name="competenceData" id="competenceData" />
               <button
                 type="button"
@@ -131,23 +187,33 @@
                   color: white;
                   background-color: #004ba8;
                   border: none;
-                  border-radius: 15px;
+                  border-radius: 5px;
                   font-weight: 700;
                   padding: 0 30px;
+                  height: 50px;
                 "
               >
                 Ajouter
               </button>
             </div>
 
-            <div>
-              <label for="loisirInput">Centre d'intérêt</label>
-              <input
-                type="text"
-                id="loisirInput"
-                placeholder="Lecture, Sport..."
-                style="padding: 0 10px; border-radius: 15px"
-              />
+            <div
+              class="d-flex flex-row gap-5 justify-content-start align-items-end w-100"
+            >
+              <div class="d-flex flex-column">
+                <label for="loisirInput">Centre d'intérêt</label>
+                <input
+                  type="text"
+                  id="loisirInput"
+                  placeholder="Lecture, Sport..."
+                  style="
+                    padding: 0 10px;
+                    border-radius: 5px;
+                    height: 50px;
+                    border: none;
+                  "
+                />
+              </div>
               <input type="hidden" name="loisirData" id="loisirData" />
               <button
                 type="button"
@@ -156,20 +222,23 @@
                   color: white;
                   background-color: #004ba8;
                   border: none;
-                  border-radius: 15px;
+                  border-radius: 5px;
                   font-weight: 700;
                   padding: 0 30px;
+                  height: 50px;
                 "
               >
                 Ajouter
               </button>
             </div>
-            <div>
+            <div
+              class="d-flex flex-row justify-content-start gap-3 align-items-center w-100"
+            >
               <label for="photoInput">Photo</label>
               <input
                 type="file"
                 id="photoInput"
-                style="padding: 0 10px; border-radius: 15px"
+                style="padding: 0 10px; border-radius: 5px; border: none"
               />
               <input type="hidden" name="photoBase64" id="photoBase64" />
             </div>
@@ -186,59 +255,91 @@
               >
                 Formation
               </h3>
-              <div>
-                <label for="diplomeInput">Diplôme</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input"
-                  type="text"
-                  id="diplomeInput"
-                  placeholder="Bac Pro Commerce"
-                />
+              <div class="d-flex flex-row gap-5">
+                <div class="d-flex flex-column">
+                  <label for="diplomeInput">Diplôme</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="diplomeInput"
+                    placeholder="Bac Pro Commerce"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="etablissementInput">Etablissement</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="etablissementInput"
+                    placeholder="Lycée Beaupré Haubourdin"
+                  />
+                </div>
               </div>
-              <div>
-                <label for="etablissementInput">Etablissement</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input"
-                  type="text"
-                  id="etablissementInput"
-                  placeholder="Lycée Beaupré Haubourdin"
-                />
-              </div>
-              <div>
-                <label for="anneeInput">Année d'obtention</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input"
-                  type="number"
-                  id="anneeInput"
-                  placeholder="2019"
-                />
-              </div>
-              <div>
-                <label for="mentionInput">Mention</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input"
-                  type="text"
-                  id="mentionInput"
-                  placeholder="Bien"
-                />
-              </div>
-              <button
-                type="button"
-                class="addFormation"
-                style="
-                  color: white;
-                  background-color: #004ba8;
-                  border: none;
-                  border-radius: 15px;
-                  font-weight: 700;
-                "
+              <div
+                class="d-flex flex-row gap-5 justify-content-center align-items-center"
               >
-                Ajouter la formation
-              </button>
+                <div class="d-flex flex-column">
+                  <label for="anneeInput">Année d'obtention</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="number"
+                    id="anneeInput"
+                    placeholder="2019"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="mentionInput">Mention</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="mentionInput"
+                    placeholder="Bien"
+                  />
+                </div>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-center align-items-center"
+              >
+                <button
+                  type="button"
+                  class="addFormation"
+                  style="
+                    color: white;
+                    background-color: #004ba8;
+                    border: none;
+                    border-radius: 5px;
+                    font-weight: 700;
+                    height: 50px;
+                    width: 300px;
+                  "
+                >
+                  Ajouter la formation
+                </button>
+              </div>
             </div>
 
             <div class="experience-form-container d-flex flex-column gap-2">
@@ -246,59 +347,89 @@
               <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
                 Expériences professionnelles
               </h3>
-              <div>
-                <label for="intituleInput">Intitulé</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input experienceInfo"
-                  type="text"
-                  id="intituleInput"
-                  placeholder="Technicien vitrage"
-                />
+              <div class="d-flex flex-row gap-5">
+                <div class="d-flex flex-column">
+                  <label for="intituleInput">Intitulé</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input experienceInfo"
+                    type="text"
+                    id="intituleInput"
+                    placeholder="Technicien vitrage"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="entrepriseInput">Entreprise</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input experienceInfo"
+                    type="text"
+                    id="entrepriseInput"
+                    placeholder="Carglass"
+                  />
+                </div>
               </div>
-              <div>
-                <label for="entrepriseInput">Entreprise</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input experienceInfo"
-                  type="text"
-                  id="entrepriseInput"
-                  placeholder="Carglass"
-                />
+              <div class="d-flex flex-row gap-5">
+                <div class="d-flex flex-column">
+                  <label for="periodeInput">Période</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input experienceInfo"
+                    type="text"
+                    id="periodeInput"
+                    placeholder="Janvier 2022 - Décembre 2024"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="poste-descriptInput">Descriptif du poste</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input experienceInfo"
+                    type="text"
+                    id="poste-descriptInput"
+                    placeholder="Responsable du remplacement..."
+                  />
+                </div>
               </div>
-              <div>
-                <label for="periodeInput">Période</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input experienceInfo"
-                  type="text"
-                  id="periodeInput"
-                  placeholder="Janvier 2022 - Décembre 2024"
-                />
-              </div>
-              <div>
-                <label for="poste-descriptInput">Descriptif du poste</label>
-                <input
-                  style="padding: 0 10px; border-radius: 15px"
-                  class="cv-input experienceInfo"
-                  type="text"
-                  id="poste-descriptInput"
-                  placeholder="Responsable du remplacement..."
-                />
-              </div>
-              <button
-                type="button"
-                class="addExperience"
-                style="
-                  color: white;
-                  background-color: #004ba8;
-                  border: none;
-                  border-radius: 15px;
-                  font-weight: 700;
-                "
+              <div
+                class="d-flex flex-row justify-content-center align-items-center"
               >
-                Ajouter l'expérience
-              </button>
+                <button
+                  type="button"
+                  class="addExperience"
+                  style="
+                    color: white;
+                    background-color: #004ba8;
+                    border: none;
+                    border-radius: 5px;
+                    font-weight: 700;
+                    height: 50px;
+                    width: 300px;
+                  "
+                >
+                  Ajouter l'expérience
+                </button>
+              </div>
             </div>
 
             <button
@@ -308,7 +439,7 @@
                 color: white;
                 background-color: #004ba8;
                 border: none;
-                border-radius: 15px;
+                border-radius: 5px;
                 font-weight: 700;
                 padding: 15px 30px;
               "
