@@ -10,9 +10,12 @@ if (isset($_POST['prenom'])) {
     include 'cv.php';
     $html = ob_get_clean();
 
+
     $dompdf->loadHtml($html);
 
     $dompdf->setPaper('A4', 'portrait');
+
+    $dompdf->set_option('defaultFont', 'dejavu sans');
 
     $dompdf->render();
 

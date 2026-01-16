@@ -1,13 +1,19 @@
 <?php header('Content-Type: text/html; charset=utf-8'); ?>
 <!DOCTYPE html>
 <html lang="fr">
+<style>
+    @page {
+        margin: 0;
+    }
+</style>
 
 <head>
+    <meta charset="utf-8">
     <title>Générateur de CV</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body style="margin: 0; padding: 0; border: none;">
     <table id="cv-preview" style="width: 210mm; height: 297mm; background: white; font-family: sans-serif;">
         <tr>
             <td style="width: 30%; background-color: #f0f0f0; padding: 40px 20px;">
