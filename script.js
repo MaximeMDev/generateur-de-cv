@@ -217,3 +217,29 @@ function scaleCV() {
 
 window.addEventListener("resize", scaleCV);
 window.onload = scaleCV;
+
+// GESTION DE LA PHOTO
+const photoInput = document.getElementById("photoInput");
+const photoPreview = document.getElementById("photoPreview");
+const photoBase64Input = document.getElementById("photoBase64"); // Nouveau
+
+photoInput.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (file) {
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+      const base64Data = e.target.result;
+
+      // 1. Mise à jour de l'aperçu visuel
+      photoPreview.src = base64Data;
+      photoPreview.style.display = "inline-block";
+
+      // 2. Stockage dans le champ caché pour PHP
+      photoBase64Input.value = base64Data;
+    };
+
+    reader.readAsDataURL(file);
+  }
+});
