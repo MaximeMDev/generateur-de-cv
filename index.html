@@ -8,12 +8,31 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="mobile.css"
+      media="screen and (max-width: 1600px)"
+    />
   </head>
 
   <body
     class="d-flex flex-column justify-content-center justify-content-lg-evenly align-items-center"
+    style="
+      background-image: url(assets/backgroundimg.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    "
   >
-    <video
+    <div
+      style="
+        background: rgba(255, 255, 255, 0.001);
+        backdrop-filter: blur(5px);
+        width: 100%;
+        height: 100%;
+      "
+    >
+      <!-- <video
       autoplay
       muted
       loop
@@ -31,650 +50,688 @@
       "
     >
       <source src="assets/background.mp4" type="video/mp4" />
-    </video>
-
-    <div
-      style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.3);
-        z-index: -1;
-      "
-    ></div>
-    <header
-      style="height: 120px; width: 100%; background-color: #004ba8"
-      class="d-flex justify-content-center align-items-center"
-    >
-      <h1 style="color: white; font-weight: 800; font-size: 55px">
-        Générateur de CV
-      </h1>
-    </header>
-
-    <main
-      class="d-flex flex-column flex-lg-row justify-content-lg-evenly align-items-center gap-5 w-100"
-    >
-      <div class="w-lg-50">
-        <form
-          action="export.php"
-          method="POST"
-          class="container d-flex flex-column align-items-center"
-          style="
-            background-color: #ccc;
-            color: #3e78b2;
-            font-size: 20px;
-            font-weight: 700;
-            padding: 5vh 0;
-            border: 1px white solid;
-            border-radius: 5px;
-            padding: 30px;
-            margin: 30px;
-          "
-        >
-          <div
-            class="d-flex flex-column justify-content-start align-items-center gap-4 py-2"
-          >
-            <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
-              Informations Personnelles
-            </h3>
-
-            <div
-              class="d-flex flex-row justify-content-evenly align-items-evenly gap-5"
-            >
-              <div class="d-flex flex-column">
-                <label for="nomInput">Nom</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  class="cv-input"
-                  type="text"
-                  id="nomInput"
-                  name="nom"
-                  placeholder="Doe"
-                />
-              </div>
-              <div class="d-flex flex-column">
-                <label for="prenomInput">Prénom</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  class="cv-input"
-                  type="text"
-                  id="prenomInput"
-                  name="prenom"
-                  placeholder="John"
-                />
-              </div>
-            </div>
-
-            <div class="d-flex flex-row gap-5">
-              <div class="d-flex flex-column">
-                <label for="telInput">Tél</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  class="cv-input"
-                  type="text"
-                  id="telInput"
-                  name="tel"
-                  placeholder="06 02 03 04 05"
-                />
-              </div>
-              <div class="d-flex flex-column">
-                <label for="adresseInput">Adresse</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  class="cv-input"
-                  type="text"
-                  id="adresseInput"
-                  name="adresse"
-                  placeholder="Lille 59000"
-                />
-              </div>
-            </div>
-
-            <div class="d-flex flex-row gap-5 w-100">
-              <div class="d-flex flex-column w-100">
-                <label for="emailInput">Email</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  class="cv-input"
-                  type="email"
-                  id="emailInput"
-                  name="email"
-                  placeholder="johndoe@gmail.com"
-                />
-              </div>
-            </div>
-
-            <div
-              class="d-flex flex-row align-items-start justify-content-start gap-2 w-100"
-            >
-              <div class="d-flex flex-column w-100">
-                <label for="presentationInput">Présentation</label>
-                <textarea
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 120px;
-                    width: 100%;
-                    border: none;
-                  "
-                  class="cv-input"
-                  id="presentationInput"
-                  name="presentation"
-                  placeholder="Je m'appelle John Doe, je suis..."
-                ></textarea>
-              </div>
-            </div>
-
-            <div
-              class="d-flex flex-row justify-content-start gap-5 align-items-end w-100"
-            >
-              <div class="d-flex flex-column">
-                <label for="competenceInput">Compétences</label>
-                <input
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                  type="text"
-                  id="competenceInput"
-                  placeholder="Autonome, appliqué..."
-                />
-              </div>
-              <input type="hidden" name="competenceData" id="competenceData" />
-              <button
-                type="button"
-                class="addCompetence"
-                style="
-                  color: white;
-                  background-color: #004ba8;
-                  border: none;
-                  border-radius: 5px;
-                  font-weight: 700;
-                  padding: 0 30px;
-                  height: 50px;
-                "
-              >
-                Ajouter
-              </button>
-            </div>
-
-            <div
-              class="d-flex flex-row gap-5 justify-content-start align-items-end w-100"
-            >
-              <div class="d-flex flex-column">
-                <label for="loisirInput">Centre d'intérêt</label>
-                <input
-                  type="text"
-                  id="loisirInput"
-                  placeholder="Lecture, Sport..."
-                  style="
-                    padding: 0 10px;
-                    border-radius: 5px;
-                    height: 50px;
-                    border: none;
-                  "
-                />
-              </div>
-              <input type="hidden" name="loisirData" id="loisirData" />
-              <button
-                type="button"
-                class="addLoisir"
-                style="
-                  color: white;
-                  background-color: #004ba8;
-                  border: none;
-                  border-radius: 5px;
-                  font-weight: 700;
-                  padding: 0 30px;
-                  height: 50px;
-                "
-              >
-                Ajouter
-              </button>
-            </div>
-            <div
-              class="d-flex flex-row justify-content-start gap-3 align-items-center w-100"
-            >
-              <label for="photoInput">Photo</label>
-              <input
-                type="file"
-                id="photoInput"
-                style="padding: 0 10px; border-radius: 5px; border: none"
-              />
-              <input type="hidden" name="photoBase64" id="photoBase64" />
-            </div>
-
-            <div class="formation-form-container d-flex flex-column gap-2">
-              <input type="hidden" name="formationData" id="formationData" />
-              <h3
-                style="
-                  font-size: 40px;
-                  font-weight: 700;
-                  color: #4a525a;
-                  padding: 40px 0 10px 0;
-                "
-              >
-                Formation
-              </h3>
-              <div class="d-flex flex-row gap-5">
-                <div class="d-flex flex-column">
-                  <label for="diplomeInput">Diplôme</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input"
-                    type="text"
-                    id="diplomeInput"
-                    placeholder="Bac Pro Commerce"
-                  />
-                </div>
-                <div class="d-flex flex-column">
-                  <label for="etablissementInput">Etablissement</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input"
-                    type="text"
-                    id="etablissementInput"
-                    placeholder="Lycée Beaupré Haubourdin"
-                  />
-                </div>
-              </div>
-              <div
-                class="d-flex flex-row gap-5 justify-content-center align-items-center"
-              >
-                <div class="d-flex flex-column">
-                  <label for="anneeInput">Année d'obtention</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input"
-                    type="number"
-                    id="anneeInput"
-                    placeholder="2019"
-                  />
-                </div>
-                <div class="d-flex flex-column">
-                  <label for="mentionInput">Mention</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input"
-                    type="text"
-                    id="mentionInput"
-                    placeholder="Bien"
-                  />
-                </div>
-              </div>
-              <div
-                class="d-flex flex-row justify-content-center align-items-center"
-              >
-                <button
-                  type="button"
-                  class="addFormation"
-                  style="
-                    color: white;
-                    background-color: #004ba8;
-                    border: none;
-                    border-radius: 5px;
-                    font-weight: 700;
-                    height: 50px;
-                    width: 300px;
-                  "
-                >
-                  Ajouter la formation
-                </button>
-              </div>
-            </div>
-
-            <div class="experience-form-container d-flex flex-column gap-2">
-              <input type="hidden" name="experienceData" id="experienceData" />
-              <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
-                Expériences professionnelles
-              </h3>
-              <div class="d-flex flex-row gap-5">
-                <div class="d-flex flex-column">
-                  <label for="intituleInput">Intitulé</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input experienceInfo"
-                    type="text"
-                    id="intituleInput"
-                    placeholder="Technicien vitrage"
-                  />
-                </div>
-                <div class="d-flex flex-column">
-                  <label for="entrepriseInput">Entreprise</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input experienceInfo"
-                    type="text"
-                    id="entrepriseInput"
-                    placeholder="Carglass"
-                  />
-                </div>
-              </div>
-              <div class="d-flex flex-row gap-5">
-                <div class="d-flex flex-column">
-                  <label for="periodeInput">Période</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input experienceInfo"
-                    type="text"
-                    id="periodeInput"
-                    placeholder="Janvier 2022 - Décembre 2024"
-                  />
-                </div>
-                <div class="d-flex flex-column">
-                  <label for="poste-descriptInput">Descriptif du poste</label>
-                  <input
-                    style="
-                      padding: 0 10px;
-                      border-radius: 5px;
-                      height: 50px;
-                      border: none;
-                    "
-                    class="cv-input experienceInfo"
-                    type="text"
-                    id="poste-descriptInput"
-                    placeholder="Responsable du remplacement..."
-                  />
-                </div>
-              </div>
-              <div
-                class="d-flex flex-row justify-content-center align-items-center"
-              >
-                <button
-                  type="button"
-                  class="addExperience"
-                  style="
-                    color: white;
-                    background-color: #004ba8;
-                    border: none;
-                    border-radius: 5px;
-                    font-weight: 700;
-                    height: 50px;
-                    width: 300px;
-                  "
-                >
-                  Ajouter l'expérience
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              class="mt-4"
-              style="
-                color: white;
-                background-color: #004ba8;
-                border: none;
-                border-radius: 5px;
-                font-weight: 700;
-                padding: 15px 30px;
-              "
-            >
-              Télécharger en PDF
-            </button>
-          </div>
-        </form>
-      </div>
+    </video> -->
 
       <div
-        class="w-lg-50"
-        id="wrapper"
-        style="margin-bottom: 8vh; background-color: #f0ebd8; display: flex"
+        style="
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.3);
+          z-index: -1;
+        "
+      ></div>
+      <header
+        style="height: 120px; width: 100%"
+        class="d-flex justify-content-center align-items-center"
       >
-        <table
-          id="cv-preview"
+        <h1
           style="
-            width: 210mm;
-            height: 297mm;
-            background: white;
-            font-family: sans-serif;
-            box-shadow: 0px 0px 14px 5px rgba(0, 0, 0, 0.6);
-            position: sticky;
+            color: #004ba8;
+            text-shadow:
+              2px 2px 0px #ffffff,
+              5px 4px 0px rgba(26, 35, 88, 0.15);
+            font-weight: 800;
+            font-size: 65px;
           "
         >
-          <tr>
-            <td
-              valign="top"
-              style="width: 30%; background-color: #f0f0f0; padding: 40px 20px"
+          Générateur de CV
+        </h1>
+      </header>
+
+      <main
+        class="d-flex flex-column flex-xl-row justify-content-evenly align-items-xl-start align-items-center w-100 mediaqueries"
+      >
+        <div class="w-lg-50">
+          <form
+            action="export.php"
+            method="POST"
+            class="container d-flex flex-column align-items-center"
+            style="
+              background-color: #ccc;
+              color: #3e78b2;
+              font-size: 20px;
+              font-weight: 700;
+              padding: 5vh 0;
+              border: 1px white solid;
+              border-radius: 5px;
+              padding: 30px;
+              margin: 30px 0;
+            "
+          >
+            <div
+              class="d-flex flex-column justify-content-start align-items-start gap-4 py-2"
             >
-              <div style="text-align: center; margin-bottom: 20px">
-                <img
-                  id="photoPreview"
-                  src=""
-                  alt="Photo de profil"
-                  style="
-                    width: 150px;
-                    height: 150px;
-                    border-radius: 50%;
-                    object-fit: cover;
-                    display: none;
-                  "
-                />
+              <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
+                Informations Personnelles
+              </h3>
+
+              <div
+                class="d-flex flex-row justify-content-evenly align-items-evenly gap-5"
+              >
+                <div class="d-flex flex-column">
+                  <label for="nomInput">Nom</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="nomInput"
+                    name="nom"
+                    placeholder="Doe"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="prenomInput">Prénom</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="prenomInput"
+                    name="prenom"
+                    placeholder="John"
+                  />
+                </div>
               </div>
-              <table width="100%" style="margin-bottom: 30px">
-                <tr>
-                  <td>
-                    <h2
+
+              <div class="d-flex flex-row gap-5">
+                <div class="d-flex flex-column">
+                  <label for="telInput">Tél</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="telInput"
+                    name="tel"
+                    placeholder="06 02 03 04 05"
+                  />
+                </div>
+                <div class="d-flex flex-column">
+                  <label for="adresseInput">Adresse</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="text"
+                    id="adresseInput"
+                    name="adresse"
+                    placeholder="Lille 59000"
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex flex-row gap-5 w-100">
+                <div class="d-flex flex-column w-100">
+                  <label for="emailInput">Email</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    class="cv-input"
+                    type="email"
+                    id="emailInput"
+                    name="email"
+                    placeholder="johndoe@gmail.com"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="d-flex flex-row align-items-start justify-content-start gap-2 w-100"
+              >
+                <div class="d-flex flex-column w-100">
+                  <label for="presentationInput">Présentation</label>
+                  <textarea
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 120px;
+                      width: 100%;
+                      border: none;
+                    "
+                    class="cv-input"
+                    id="presentationInput"
+                    name="presentation"
+                    placeholder="Je m'appelle John Doe, je suis..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div
+                class="d-flex flex-row justify-content-start gap-5 align-items-end w-100"
+              >
+                <div class="d-flex flex-column">
+                  <label for="competenceInput">Compétences</label>
+                  <input
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                    type="text"
+                    id="competenceInput"
+                    placeholder="Autonome, appliqué..."
+                  />
+                </div>
+                <input
+                  type="hidden"
+                  name="competenceData"
+                  id="competenceData"
+                />
+                <button
+                  type="button"
+                  class="addCompetence"
+                  style="
+                    color: white;
+                    background-color: #004ba8;
+                    border: none;
+                    border-radius: 5px;
+                    font-weight: 700;
+                    padding: 0 30px;
+                    height: 50px;
+                  "
+                >
+                  Ajouter
+                </button>
+              </div>
+
+              <div
+                class="d-flex flex-row gap-5 justify-content-start align-items-end w-100"
+              >
+                <div class="d-flex flex-column">
+                  <label for="loisirInput">Centre d'intérêt</label>
+                  <input
+                    type="text"
+                    id="loisirInput"
+                    placeholder="Lecture, Sport..."
+                    style="
+                      padding: 0 10px;
+                      border-radius: 5px;
+                      height: 50px;
+                      border: none;
+                    "
+                  />
+                </div>
+                <input type="hidden" name="loisirData" id="loisirData" />
+                <button
+                  type="button"
+                  class="addLoisir"
+                  style="
+                    color: white;
+                    background-color: #004ba8;
+                    border: none;
+                    border-radius: 5px;
+                    font-weight: 700;
+                    padding: 0 30px;
+                    height: 50px;
+                  "
+                >
+                  Ajouter
+                </button>
+              </div>
+              <div
+                class="d-flex flex-row justify-content-start gap-3 align-items-center w-100"
+              >
+                <label for="photoInput">Photo</label>
+                <input
+                  type="file"
+                  id="photoInput"
+                  style="padding: 0 10px; border-radius: 5px; border: none"
+                />
+                <input type="hidden" name="photoBase64" id="photoBase64" />
+              </div>
+
+              <div class="formation-form-container d-flex flex-column gap-2">
+                <input type="hidden" name="formationData" id="formationData" />
+                <h3
+                  style="
+                    font-size: 40px;
+                    font-weight: 700;
+                    color: #4a525a;
+                    padding: 40px 0 10px 0;
+                  "
+                >
+                  Formation
+                </h3>
+                <div class="d-flex flex-row gap-5">
+                  <div class="d-flex flex-column">
+                    <label for="diplomeInput">Diplôme</label>
+                    <input
                       style="
-                        font-size: 18px;
-                        border-bottom: 1px solid #ccc;
-                        padding-bottom: 5px;
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
                       "
-                    >
-                      Contact
-                    </h2>
-                  </td>
-                </tr>
-                <tr>
-                  <td id="telPreview" style="padding: 5px 0">(Tél)</td>
-                </tr>
-                <tr>
-                  <td id="emailPreview" style="padding: 5px 0">(Email)</td>
-                </tr>
-                <tr>
-                  <td id="adressePreview" style="padding: 5px 0">(Adresse)</td>
-                </tr>
-              </table>
-
-              <table width="100%" style="margin-bottom: 30px">
-                <tr>
-                  <td>
-                    <h2
+                      class="cv-input"
+                      type="text"
+                      id="diplomeInput"
+                      placeholder="Bac Pro Commerce"
+                    />
+                  </div>
+                  <div class="d-flex flex-column">
+                    <label for="etablissementInput">Etablissement</label>
+                    <input
                       style="
-                        font-size: 18px;
-                        border-bottom: 1px solid #ccc;
-                        padding-bottom: 5px;
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
                       "
-                    >
-                      Compétences
-                    </h2>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <ul
-                      class="competenceList"
-                      style="padding-left: 20px; margin: 10px 0"
-                    >
-                      <li>(Compétence)</li>
-                      <li>(Compétence)</li>
-                      <li>(Compétence)</li>
-                    </ul>
-                  </td>
-                </tr>
-              </table>
-
-              <table>
-                <tr>
-                  <td>
-                    <h2
+                      class="cv-input"
+                      type="text"
+                      id="etablissementInput"
+                      placeholder="Lycée Beaupré Haubourdin"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="d-flex flex-row gap-5 justify-content-center align-items-center"
+                >
+                  <div class="d-flex flex-column">
+                    <label for="anneeInput">Année d'obtention</label>
+                    <input
                       style="
-                        font-size: 18px;
-                        border-bottom: 1px solid #ccc;
-                        padding-bottom: 5px;
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
                       "
-                    >
-                      Centres d'intérêt
-                    </h2>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <ul
-                      class="loisirList"
-                      style="padding-left: 20px; margin: 10px 0"
-                    >
-                      <li>(Loisir)</li>
-                      <li>(Loisir)</li>
-                      <li>(Loisir)</li>
-                    </ul>
-                  </td>
-                </tr>
-              </table>
-            </td>
-
-            <td valign="top" style="width: 70%; padding: 40px">
-              <table width="100%" style="margin-bottom: 30px">
-                <tr>
-                  <td>
-                    <h1
+                      class="cv-input"
+                      type="number"
+                      id="anneeInput"
+                      placeholder="2019"
+                    />
+                  </div>
+                  <div class="d-flex flex-column">
+                    <label for="mentionInput">Mention</label>
+                    <input
                       style="
-                        margin: 0;
-                        font-size: 32px;
-                        text-transform: uppercase;
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
                       "
-                    >
-                      <span id="prenomPreview">(Prénom)</span>
-                      <span id="nomPreview">(Nom)</span>
-                    </h1>
-                  </td>
-                </tr>
-              </table>
+                      class="cv-input"
+                      type="text"
+                      id="mentionInput"
+                      placeholder="Bien"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-center align-items-center"
+                >
+                  <button
+                    type="button"
+                    class="addFormation"
+                    style="
+                      color: white;
+                      background-color: #004ba8;
+                      border: none;
+                      border-radius: 5px;
+                      font-weight: 700;
+                      height: 50px;
+                      width: 300px;
+                      margin: 20px 0;
+                    "
+                  >
+                    Ajouter la formation
+                  </button>
+                </div>
+              </div>
 
-              <table width="100%" style="margin-bottom: 30px">
-                <tr>
-                  <td><h2 style="color: #333">Profil</h2></td>
-                </tr>
-                <tr>
-                  <td id="presentationPreview" style="line-height: 1.5">
-                    (Paragraphe de présentation)
-                  </td>
-                </tr>
-              </table>
+              <div class="experience-form-container d-flex flex-column gap-2">
+                <input
+                  type="hidden"
+                  name="experienceData"
+                  id="experienceData"
+                />
+                <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
+                  Expériences professionnelles
+                </h3>
+                <div class="d-flex flex-row gap-5">
+                  <div class="d-flex flex-column">
+                    <label for="intituleInput">Intitulé</label>
+                    <input
+                      style="
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
+                      "
+                      class="cv-input experienceInfo"
+                      type="text"
+                      id="intituleInput"
+                      placeholder="Technicien vitrage"
+                    />
+                  </div>
+                  <div class="d-flex flex-column">
+                    <label for="entrepriseInput">Entreprise</label>
+                    <input
+                      style="
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
+                      "
+                      class="cv-input experienceInfo"
+                      type="text"
+                      id="entrepriseInput"
+                      placeholder="Carglass"
+                    />
+                  </div>
+                </div>
+                <div class="d-flex flex-row gap-5">
+                  <div class="d-flex flex-column">
+                    <label for="periodeInput">Période</label>
+                    <input
+                      style="
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
+                      "
+                      class="cv-input experienceInfo"
+                      type="text"
+                      id="periodeInput"
+                      placeholder="Janvier 2022 - Décembre 2024"
+                    />
+                  </div>
+                  <div class="d-flex flex-column">
+                    <label for="poste-descriptInput">Descriptif du poste</label>
+                    <input
+                      style="
+                        padding: 0 10px;
+                        border-radius: 5px;
+                        height: 50px;
+                        border: none;
+                      "
+                      class="cv-input experienceInfo"
+                      type="text"
+                      id="poste-descriptInput"
+                      placeholder="Responsable du remplacement..."
+                    />
+                  </div>
+                </div>
+                <div
+                  class="d-flex flex-row justify-content-center align-items-center"
+                >
+                  <button
+                    type="button"
+                    class="addExperience"
+                    style="
+                      color: white;
+                      background-color: #004ba8;
+                      border: none;
+                      border-radius: 5px;
+                      font-weight: 700;
+                      height: 50px;
+                      width: 300px;
+                      margin: 20px 0;
+                    "
+                  >
+                    Ajouter l'expérience
+                  </button>
+                </div>
+              </div>
 
-              <table width="100%" style="margin-bottom: 30px">
-                <tr>
-                  <td><h2 style="color: #333">Formations</h2></td>
-                </tr>
-                <tr>
-                  <td>
-                    <ul class="formationList" style="padding-left: 20px">
-                      <li style="margin-bottom: 10px">
-                        Diplôme - Établissement (Année)
-                      </li>
-                      <li style="margin-bottom: 10px">
-                        Diplôme - Établissement (Année)
-                      </li>
-                      <li style="margin-bottom: 10px">
-                        Diplôme - Établissement (Année)
-                      </li>
-                    </ul>
-                  </td>
-                </tr>
-              </table>
+              <button
+                type="submit"
+                class="mt-4"
+                style="
+                  color: white;
+                  background-color: #004ba8;
+                  border: none;
+                  border-radius: 5px;
+                  font-weight: 700;
+                  padding: 15px 30px;
+                "
+              >
+                Télécharger en PDF
+              </button>
+            </div>
+          </form>
+        </div>
 
-              <table width="100%">
-                <tr>
-                  <td>
-                    <h2 style="color: #333">Expériences professionnelles</h2>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <ul class="experienceList" style="padding-left: 20px">
-                      <li style="margin-bottom: 10px">
-                        Poste - Entreprise (Période)
-                      </li>
-                      <li style="margin-bottom: 10px">
-                        Poste - Entreprise (Période)
-                      </li>
-                      <li style="margin-bottom: 10px">
-                        Poste - Entreprise (Période)
-                      </li>
-                    </ul>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </main>
-    <script src="script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <div
+          class="w-lg-50"
+          id="wrapper"
+          style="
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+            background-color: white;
+            margin: 30px 0;
+          "
+        >
+          <table
+            id="cv-preview"
+            style="
+              #cv-preview {
+                width: 90%;
+                height: auto;
+                background: white;
+                aspect-ratio: 210 / 297;
+                margin: 0 auto;
+                display: block;
+                box-shadow: 0px 0px 14px 5px rgba(0, 0, 0, 0.4);
+              }
+            "
+          >
+            <tr>
+              <td
+                valign="top"
+                style="
+                  width: 30%;
+                  background-color: #f0f0f0;
+                  padding: 40px 20px;
+                "
+              >
+                <div style="text-align: center; margin-bottom: 20px">
+                  <img
+                    id="photoPreview"
+                    src=""
+                    alt="Photo de profil"
+                    style="
+                      width: 150px;
+                      height: 150px;
+                      border-radius: 50%;
+                      object-fit: cover;
+                      display: none;
+                    "
+                  />
+                </div>
+                <table width="100%" style="margin-bottom: 30px">
+                  <tr>
+                    <td>
+                      <h2
+                        style="
+                          font-size: 18px;
+                          border-bottom: 1px solid #ccc;
+                          padding-bottom: 5px;
+                        "
+                      >
+                        Contact
+                      </h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td id="telPreview" style="padding: 5px 0">(Tél)</td>
+                  </tr>
+                  <tr>
+                    <td id="emailPreview" style="padding: 5px 0">(Email)</td>
+                  </tr>
+                  <tr>
+                    <td id="adressePreview" style="padding: 5px 0">
+                      (Adresse)
+                    </td>
+                  </tr>
+                </table>
+
+                <table width="100%" style="margin-bottom: 30px">
+                  <tr>
+                    <td>
+                      <h2
+                        style="
+                          font-size: 18px;
+                          border-bottom: 1px solid #ccc;
+                          padding-bottom: 5px;
+                        "
+                      >
+                        Compétences
+                      </h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <ul
+                        class="competenceList"
+                        style="padding-left: 20px; margin: 10px 0"
+                      >
+                        <li>(Compétence)</li>
+                        <li>(Compétence)</li>
+                        <li>(Compétence)</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </table>
+
+                <table>
+                  <tr>
+                    <td>
+                      <h2
+                        style="
+                          font-size: 18px;
+                          border-bottom: 1px solid #ccc;
+                          padding-bottom: 5px;
+                        "
+                      >
+                        Centres d'intérêt
+                      </h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <ul
+                        class="loisirList"
+                        style="padding-left: 20px; margin: 10px 0"
+                      >
+                        <li>(Loisir)</li>
+                        <li>(Loisir)</li>
+                        <li>(Loisir)</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+
+              <td valign="top" style="width: 70%; padding: 40px">
+                <table width="100%" style="margin-bottom: 30px">
+                  <tr>
+                    <td>
+                      <h1
+                        style="
+                          margin: 0;
+                          font-size: 32px;
+                          text-transform: uppercase;
+                        "
+                      >
+                        <span id="prenomPreview">(Prénom)</span>
+                        <span id="nomPreview">(Nom)</span>
+                      </h1>
+                    </td>
+                  </tr>
+                </table>
+
+                <table width="100%" style="margin-bottom: 30px">
+                  <tr>
+                    <td><h2 style="color: #333">Profil</h2></td>
+                  </tr>
+                  <tr>
+                    <td id="presentationPreview" style="line-height: 1.5">
+                      (Paragraphe de présentation)
+                    </td>
+                  </tr>
+                </table>
+
+                <table width="100%" style="margin-bottom: 30px">
+                  <tr>
+                    <td><h2 style="color: #333">Formations</h2></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <ul class="formationList" style="padding-left: 20px">
+                        <li style="margin-bottom: 10px">
+                          Diplôme - Établissement (Année)
+                        </li>
+                        <li style="margin-bottom: 10px">
+                          Diplôme - Établissement (Année)
+                        </li>
+                        <li style="margin-bottom: 10px">
+                          Diplôme - Établissement (Année)
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </table>
+
+                <table width="100%">
+                  <tr>
+                    <td>
+                      <h2 style="color: #333">Expériences professionnelles</h2>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <ul class="experienceList" style="padding-left: 20px">
+                        <li style="margin-bottom: 10px">
+                          Poste - Entreprise (Période)
+                        </li>
+                        <li style="margin-bottom: 10px">
+                          Poste - Entreprise (Période)
+                        </li>
+                        <li style="margin-bottom: 10px">
+                          Poste - Entreprise (Période)
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </main>
+      <script src="script.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
   </body>
 </html>

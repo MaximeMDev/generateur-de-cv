@@ -93,7 +93,7 @@ document.querySelector(".addFormation").addEventListener("click", (e) => {
   formations.push(nouvelleForm);
   renderFormations();
   ["diplomeInput", "etablissementInput", "anneeInput", "mentionInput"].forEach(
-    (id) => (document.getElementById(id).value = "")
+    (id) => (document.getElementById(id).value = ""),
   );
 });
 
@@ -200,25 +200,24 @@ function scaleCV() {
   const preview = document.getElementById("cv-preview");
   const wrapper = document.getElementById("wrapper");
 
-  const a4Width = preview.offsetWidth;
+  // On récupère la largeur actuelle que le CSS a calculé (les 90%)
+  const currentWidth = preview.offsetWidth;
 
-  const availableWidth = window.innerWidth - 40;
+  // On calcule la hauteur proportionnelle : Hauteur = Largeur * 1.4142
+  const proportionalHeight = currentWidth * 1.4142;
 
-  if (availableWidth < a4Width) {
-    const scale = availableWidth / a4Width;
-    preview.style.transform = `scale(${scale})`;
-
-    wrapper.style.height = 297 * scale + "mm";
-  } else {
-    preview.style.transform = `scale(1)`;
-    wrapper.style.height = "auto";
-  }
+  // On applique cette hauteur au preview et au wrapper
+  preview.style.height = proportionalHeight + "px";
+  wrapper.style.height = proportionalHeight + "px";
 }
 
+// On relance le calcul à chaque redimensionnement
 window.addEventListener("resize", scaleCV);
-window.onload = scaleCV;
+window.addEventListener("DOMContentLoaded", scaleCV);
 
-// GESTION DE LA PHOTO
+// Assurez-vous que l'appel est bien présent
+window.addEventListener("resize", scaleCV);
+window.addEventListener("DOMContentLoaded", scaleCV); // GESTION DE LA PHOTO
 const photoInput = document.getElementById("photoInput");
 const photoPreview = document.getElementById("photoPreview");
 const photoBase64Input = document.getElementById("photoBase64"); // Nouveau
