@@ -1,22 +1,54 @@
-<?php header('Content-Type: text/html; charset=utf-8'); ?>
+<?php
+
+$isStyled = (isset($_POST['styleActive']) && $_POST['styleActive'] == "1");
+
+if ($isStyled) {
+    $couleurSidebar = "#ffb6b1";
+    $couleurFond    = "#fad8d6";
+    $couleurTexte   = "#3f313f";
+} else {
+    $couleurSidebar = "#f0f0f0";
+    $couleurFond    = "#ffffff";
+    $couleurTexte   = "#333333";
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
-<style>
-    @page {
-        margin: 0;
-    }
-</style>
 
 <head>
     <meta charset="utf-8">
-    <title>Générateur de CV</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        @page {
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'dejavu sans', sans-serif;
+            background-color: <?php echo $bgColor; ?>;
+            color: <?php echo $textColor; ?>;
+        }
+
+        h1,
+        h2 {
+            color: <?php echo $accentColor; ?>;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
 </head>
 
-<body style="margin: 0; padding: 0; border: none;">
-    <table id="cv-preview" style="width: 210mm; height: 297mm; background: white; font-family: sans-serif;">
+<body style="margin: 0; padding: 0; border: none;background-color: <?php echo $couleurFond; ?>;">
+    <table id="cv-preview" style="width: 210mm; height: 297mm; background: <?php echo $couleurFond; ?>; font-family: sans-serif;color: <?php echo $couleurTexte; ?>;">
         <tr>
-            <td style="width: 30%; background-color: #f0f0f0; padding: 40px 20px;">
+            <td style="width: 30%; background-color: <?php echo $couleurSidebar; ?>; padding: 40px 20px;">
                 <div style="text-align: center; margin-bottom: 20px;">
                     <?php if (!empty($_POST['photoBase64'])): ?>
                         <img src="<?php echo $_POST['photoBase64']; ?>"
@@ -28,7 +60,7 @@
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Contact</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Contact</h2>
                         </td>
                     </tr>
                     <tr>
@@ -45,7 +77,7 @@
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Compétences</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Compétences</h2>
                         </td>
                     </tr>
                     <tr>
@@ -72,7 +104,7 @@
                 <table>
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Centres d'intérêt</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Centres d'intérêt</h2>
                         </td>
                     </tr>
                     <tr>

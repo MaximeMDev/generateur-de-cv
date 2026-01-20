@@ -200,27 +200,25 @@ function scaleCV() {
   const preview = document.getElementById("cv-preview");
   const wrapper = document.getElementById("wrapper");
 
-  // On récupère la largeur actuelle que le CSS a calculé (les 90%)
   const currentWidth = preview.offsetWidth;
 
-  // On calcule la hauteur proportionnelle : Hauteur = Largeur * 1.4142
   const proportionalHeight = currentWidth * 1.4142;
 
-  // On applique cette hauteur au preview et au wrapper
   preview.style.height = proportionalHeight + "px";
   wrapper.style.height = proportionalHeight + "px";
 }
 
-// On relance le calcul à chaque redimensionnement
 window.addEventListener("resize", scaleCV);
 window.addEventListener("DOMContentLoaded", scaleCV);
 
-// Assurez-vous que l'appel est bien présent
 window.addEventListener("resize", scaleCV);
-window.addEventListener("DOMContentLoaded", scaleCV); // GESTION DE LA PHOTO
+window.addEventListener("DOMContentLoaded", scaleCV);
+
+// GESTION DE LA PHOTO
+
 const photoInput = document.getElementById("photoInput");
 const photoPreview = document.getElementById("photoPreview");
-const photoBase64Input = document.getElementById("photoBase64"); // Nouveau
+const photoBase64Input = document.getElementById("photoBase64");
 
 photoInput.addEventListener("change", function () {
   const file = this.files[0];
@@ -231,14 +229,34 @@ photoInput.addEventListener("change", function () {
     reader.onload = function (e) {
       const base64Data = e.target.result;
 
-      // 1. Mise à jour de l'aperçu visuel
       photoPreview.src = base64Data;
       photoPreview.style.display = "inline-block";
 
-      // 2. Stockage dans le champ caché pour PHP
       photoBase64Input.value = base64Data;
     };
 
     reader.readAsDataURL(file);
   }
+});
+
+// SCRIPT CHANGEMENT DE STYLE DU CV
+
+const boutonStyle = document.getElementById("btnStyle");
+const styleActiveInput = document.getElementById("styleActive");
+
+const wrapper = document.getElementById("wrapper");
+const firstCol = document.getElementById("firstCol");
+const cvPreviewTable = document.getElementById("cv-preview");
+
+boutonStyle.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  wrapper.classList.toggle("nouveau-style");
+  firstCol.classList.toggle("nouveau-style2");
+  cvPreviewTable.classList.toggle("nouveau-style3");
+
+  const estActif = wrapper.classList.contains("nouveau-style");
+  styleActiveInput.value = estActif ? "1" : "0";
+
+  console.log("Style envoyé au PHP :", styleActiveInput.value);
 });

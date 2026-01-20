@@ -26,3 +26,28 @@
   aspect-ratio: 210 / 297;
   margin: 0 auto;
 }
+
+#firstCol {
+  background-color: #f0f0f0;
+  transition: 0.3s;
+}
+#cv-preview {
+  color: #333333;
+}
+
+.nouveau-style {
+  background-color: #fad8d6 !important;
+}
+
+.nouveau-style2 {
+  background-color: #ffb6b1 !important;
+}
+
+.nouveau-style3 {
+  color: #3f313f !important;
+}
+
+.nouveau-style3 h1,
+.nouveau-style3 h2 {
+  color: #3f313f !important;
+}
