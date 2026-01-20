@@ -18,6 +18,7 @@
   <body
     class="d-flex flex-column justify-content-center justify-content-lg-evenly align-items-center"
     style="
+      font-family: &quot;dejavu sans&quot;, sans-serif;
       background-image: url(assets/backgroundimg.jpg);
       background-size: cover;
       background-repeat: no-repeat;
@@ -88,6 +89,7 @@
           <form
             action="export.php"
             method="POST"
+            enctype="multipart/form-data"
             class="container d-flex flex-column align-items-center"
             style="
               background-color: #ccc;
@@ -306,6 +308,7 @@
                 <input
                   type="file"
                   id="photoInput"
+                  accept="image/jpeg, image/png"
                   style="padding: 0 10px; border-radius: 5px; border: none"
                 />
                 <input type="hidden" name="photoBase64" id="photoBase64" />
@@ -506,7 +509,7 @@
                 </div>
               </div>
               <div
-                class="d-flex flex-row justify-content-evenly align-items-center w-100"
+                class="d-flex flex-row justify-content-evenly align-items-center gap-5 w-100"
               >
                 <button
                   type="submit"
@@ -521,20 +524,19 @@
                 >
                   Télécharger en PDF
                 </button>
-                <button
-                  id="btnStyle"
-                  type="button"
-                  style="
-                    color: white;
-                    background-color: #004ba8;
-                    border: none;
-                    border-radius: 5px;
-                    font-weight: 700;
-                    padding: 15px 30px;
-                  "
-                >
-                  Style
-                </button>
+                <div class="d-flex flex-column gap-2 w-100">
+                  <label>Choisir un thème :</label>
+                  <select
+                    name="styleActive"
+                    id="styleSelect"
+                    class="form-select"
+                    style="height: 50px; border: none; font-weight: 700"
+                  >
+                    <option value="0">Bleu/Blanc</option>
+                    <option value="1">Rose</option>
+                    <option value="2">Noir/Or</option>
+                  </select>
+                </div>
               </div>
             </div>
           </form>
@@ -550,7 +552,6 @@
             max-height: 90vh;
             overflow-y: auto;
             box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
-            background-color: white;
             margin: 30px 0;
           "
         >
@@ -560,7 +561,6 @@
               #cv-preview {
                 width: 90%;
                 height: auto;
-                background: white;
                 aspect-ratio: 210 / 297;
                 margin: 0 auto;
                 display: block;
@@ -572,11 +572,7 @@
               <td
                 valign="top"
                 id="firstCol"
-                style="
-                  width: 30%;
-                  background-color: #f0f0f0;
-                  padding: 40px 20px;
-                "
+                style="width: 30%; padding: 40px 20px"
               >
                 <div style="text-align: center; margin-bottom: 20px">
                   <img
@@ -696,7 +692,7 @@
 
                 <table width="100%" style="margin-bottom: 30px">
                   <tr>
-                    <td><h2 style="color: #333">Profil</h2></td>
+                    <td><h2>Profil</h2></td>
                   </tr>
                   <tr>
                     <td id="presentationPreview" style="line-height: 1.5">
@@ -707,7 +703,7 @@
 
                 <table width="100%" style="margin-bottom: 30px">
                   <tr>
-                    <td><h2 style="color: #333">Formations</h2></td>
+                    <td><h2>Formations</h2></td>
                   </tr>
                   <tr>
                     <td>
@@ -729,7 +725,7 @@
                 <table width="100%">
                   <tr>
                     <td>
-                      <h2 style="color: #333">Expériences professionnelles</h2>
+                      <h2>Expériences professionnelles</h2>
                     </td>
                   </tr>
                   <tr>

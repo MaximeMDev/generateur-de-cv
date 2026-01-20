@@ -24,7 +24,7 @@ function renderExperiences() {
         <div>
             <strong>${exp.poste}</strong> chez <em>${exp.entreprise}</em> (${exp.periode})
         </div>
-        <button type="button" onclick="supprimerExp(${exp.id})">Supprimer</button>`;
+        <button style="border-radius: 5px; margin: 3px;" type="button" onclick="supprimerExp(${exp.id})">Supprimer</button>`;
     experienceList.appendChild(li);
   });
   document.getElementById("experienceData").value = JSON.stringify(experiences);
@@ -69,7 +69,7 @@ function renderFormations() {
         <div>
             <strong>${form.diplome}</strong> - ${form.etablissement} (${form.annee})
         </div>
-        <button type="button" onclick="supprimerForm(${form.id})">Supprimer</button>`;
+        <button style="border-radius: 5px; margin: 3px;" type="button" onclick="supprimerForm(${form.id})">Supprimer</button>`;
     formationList.appendChild(li);
   });
   document.getElementById("formationData").value = JSON.stringify(formations);
@@ -110,7 +110,7 @@ function renderLoisirs() {
     const li = document.createElement("li");
     li.innerHTML = `
         <span>${l.nom}</span>
-        <button type="button" onclick="supprimerLoisir(${l.id})">Supprimer</button>
+        <button style="border-radius: 5px; margin: 3px;" type="button" onclick="supprimerLoisir(${l.id})">Supprimer</button>
     `;
     loisirList.appendChild(li);
   });
@@ -158,7 +158,7 @@ function renderCompetences() {
     const li = document.createElement("li");
     li.innerHTML = `
         <span>${c.nom}</span>
-        <button type="button" onclick="supprimerCompetence(${c.id})">Supprimer</button>
+        <button style="border-radius: 5px; margin: 3px;" type="button" onclick="supprimerCompetence(${c.id})">Supprimer</button>
     `;
     competenceList.appendChild(li);
   });
@@ -241,22 +241,49 @@ photoInput.addEventListener("change", function () {
 
 // SCRIPT CHANGEMENT DE STYLE DU CV
 
-const boutonStyle = document.getElementById("btnStyle");
+const styleSelect = document.getElementById("styleSelect");
 const styleActiveInput = document.getElementById("styleActive");
-
 const wrapper = document.getElementById("wrapper");
 const firstCol = document.getElementById("firstCol");
 const cvPreviewTable = document.getElementById("cv-preview");
 
-boutonStyle.addEventListener("click", (e) => {
-  e.preventDefault();
+styleSelect.addEventListener("change", (e) => {
+  const theme = e.target.value;
 
-  wrapper.classList.toggle("nouveau-style");
-  firstCol.classList.toggle("nouveau-style2");
-  cvPreviewTable.classList.toggle("nouveau-style3");
+  const allThemes = [
+    "style-rose",
+    "style-rose-col",
+    "style-rose-texte",
+    "style-sombre",
+    "style-sombre-col",
+    "style-sombre-texte",
+    "style-origine",
+    "style-origine-col",
+    "style-origine-texte",
+  ];
 
-  const estActif = wrapper.classList.contains("nouveau-style");
-  styleActiveInput.value = estActif ? "1" : "0";
+  wrapper.classList.remove(...allThemes);
+  firstCol.classList.remove(...allThemes);
+  cvPreviewTable.classList.remove(...allThemes);
 
-  console.log("Style envoyé au PHP :", styleActiveInput.value);
+  if (theme === "0") {
+    wrapper.classList.add("style-origine");
+    firstCol.classList.add("style-origine-col");
+    cvPreviewTable.classList.add("style-origine-texte");
+  } else if (theme === "1") {
+    wrapper.classList.add("style-rose");
+    firstCol.classList.add("style-rose-col");
+    cvPreviewTable.classList.add("style-rose-texte");
+  } else if (theme === "2") {
+    wrapper.classList.add("style-sombre");
+    firstCol.classList.add("style-sombre-col");
+    cvPreviewTable.classList.add("style-sombre-texte");
+  }
+
+  styleActiveInput.value = theme;
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  styleSelect.dispatchEvent(new Event("change"));
+  scaleCV();
 });

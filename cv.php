@@ -1,15 +1,25 @@
 <?php
+// cv.php
+$theme = $_POST['styleActive'] ?? '0';
 
-$isStyled = (isset($_POST['styleActive']) && $_POST['styleActive'] == "1");
-
-if ($isStyled) {
+if ($theme === '1') {
+    // ROSE
     $couleurSidebar = "#ffb6b1";
     $couleurFond    = "#fad8d6";
     $couleurTexte   = "#3f313f";
+    $couleurTitres  = "#3f313f";
+} elseif ($theme === '2') {
+    // NOIR/OR
+    $couleurSidebar = "#1a1a1a";
+    $couleurFond    = "#2c3e50";
+    $couleurTexte   = "#ffffff";
+    $couleurTitres  = "#f1c40f";
 } else {
+    // BLEU/BLANC
     $couleurSidebar = "#f0f0f0";
     $couleurFond    = "#ffffff";
     $couleurTexte   = "#333333";
+    $couleurTitres  = "#004ba8";
 }
 ?>
 <!DOCTYPE html>
@@ -26,13 +36,18 @@ if ($isStyled) {
             margin: 0;
             padding: 0;
             font-family: 'dejavu sans', sans-serif;
-            background-color: <?php echo $bgColor; ?>;
-            color: <?php echo $textColor; ?>;
+            background-color: <?php echo $couleurFond; ?>;
+            color: <?php echo $couleurTexte; ?>;
+            height: 100% !important;
+        }
+
+        #cv-preview {
+            height: 100%;
         }
 
         h1,
         h2 {
-            color: <?php echo $accentColor; ?>;
+            color: <?php echo $couleurTitres; ?>;
         }
 
         ul {
@@ -45,22 +60,20 @@ if ($isStyled) {
     </style>
 </head>
 
-<body style="margin: 0; padding: 0; border: none;background-color: <?php echo $couleurFond; ?>;">
-    <table id="cv-preview" style="width: 210mm; height: 297mm; background: <?php echo $couleurFond; ?>; font-family: sans-serif;color: <?php echo $couleurTexte; ?>;">
+<body style="margin: 0; padding: 0; background-color: <?php echo $couleurFond; ?>;">
+    <table id="cv-preview" style="width: 210mm; height: 297mm; background-color: <?php echo $couleurFond; ?>; border-collapse: collapse; color: <?php echo $couleurTexte; ?>;">
         <tr>
-            <td style="width: 30%; background-color: <?php echo $couleurSidebar; ?>; padding: 40px 20px;">
+            <td style="width: 30%; background-color: <?php echo $couleurSidebar; ?>; padding: 40px 20px; vertical-align: top;">
                 <div style="text-align: center; margin-bottom: 20px;">
-                    <?php if (!empty($_POST['photoBase64'])): ?>
-                        <img src="<?php echo $_POST['photoBase64']; ?>"
-                            style="width: 150px; height: 150px; border-radius: 50%;">
+                    <?php if ($photoBase64): ?>
+                        <img src="<?php echo $photoBase64; ?>" style="width: 140px; height: 140px; border-radius: 50%;">
                     <?php endif; ?>
                 </div>
-
 
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Contact</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px; color: <?php echo $couleurTitres; ?>;">Contact</h2>
                         </td>
                     </tr>
                     <tr>
@@ -77,7 +90,7 @@ if ($isStyled) {
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Compétences</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px; color: <?php echo $couleurTitres; ?>">Compétences</h2>
                         </td>
                     </tr>
                     <tr>
@@ -104,7 +117,7 @@ if ($isStyled) {
                 <table>
                     <tr>
                         <td>
-                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px;">Centres d'intérêt</h2>
+                            <h2 style="font-size: 18px; border-bottom: 1px solid <?php echo $couleurTexte; ?>; padding-bottom: 5px; color: <?php echo $couleurTitres; ?>">Centres d'intérêt</h2>
                         </td>
                     </tr>
                     <tr>
@@ -141,7 +154,7 @@ if ($isStyled) {
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="color: #333;">Profil</h2>
+                            <h2>Profil</h2>
                         </td>
                     </tr>
                     <tr>
@@ -152,7 +165,7 @@ if ($isStyled) {
                 <table style="margin-bottom: 30px;">
                     <tr>
                         <td>
-                            <h2 style="color: #333;">Formations</h2>
+                            <h2>Formations</h2>
                         </td>
                     </tr>
                     <tr>
@@ -177,7 +190,7 @@ if ($isStyled) {
                 <table>
                     <tr>
                         <td>
-                            <h2 style="color: #333;">Expériences professionnelles</h2>
+                            <h2>Expériences professionnelles</h2>
                         </td>
                     </tr>
                     <tr>
