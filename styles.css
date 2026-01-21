@@ -25,14 +25,12 @@
 #cv-preview {
   aspect-ratio: 210 / 297;
   margin: 0 auto;
+  color: #333333;
 }
 
 #firstCol {
   background-color: #f0f0f0;
   transition: 0.3s;
-}
-#cv-preview {
-  color: #333333;
 }
 
 /* BLEU BLANC */
@@ -103,4 +101,40 @@
 
 .style-sombre-texte h2 {
   border-bottom: 2px solid #f1c40f !important;
+}
+
+/* ANIMATION */
+
+.btn-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hover:hover {
+  background-color: #4f46e5;
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+#wrapper {
+  cursor: crosshair;
+}
+
+#zoom-lens {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 3px solid #333;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+  background-color: white;
+  z-index: 1000;
+}
+
+.cv-clone {
+  position: absolute;
+  transform-origin: 0 0;
+  transform: scale(1.5);
+  background-color: white;
 }

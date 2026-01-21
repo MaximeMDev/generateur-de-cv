@@ -287,3 +287,46 @@ window.addEventListener("DOMContentLoaded", () => {
   styleSelect.dispatchEvent(new Event("change"));
   scaleCV();
 });
+
+const zoomwrapper = document.getElementById("wrapper");
+const cvPreview = document.getElementById("cv-preview");
+const zoomLens = document.getElementById("zoom-lens");
+
+function syncZoomContent() {
+  zoomLens.innerHTML = "";
+  const clone = cvPreview.cloneNode(true);
+  clone.id = "cv-clone-id";
+  clone.classList.add("cv-clone");
+
+  clone.style.width = cvPreview.offsetWidth + "px";
+
+  zoomLens.appendChild(clone);
+  return clone;
+}
+
+zoomwrapper.addEventListener("mousemove", (e) => {
+  zoomLens.style.display = "block";
+
+  const rect = wrapper.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const lensWidth = zoomLens.offsetWidth;
+  const lensHeight = zoomLens.offsetHeight;
+
+  zoomLens.style.left = x - lensWidth / 2 + "px";
+  zoomLens.style.top = y - lensHeight / 2 + "px";
+
+  const clone = syncZoomContent();
+  const zoomLevel = 2;
+
+  const scrollX = x * zoomLevel - lensWidth / 2;
+  const scrollY = y * zoomLevel - lensHeight / 2;
+
+  clone.style.left = `-${scrollX}px`;
+  clone.style.top = `-${scrollY}px`;
+});
+
+zoomwrapper.addEventListener("mouseleave", () => {
+  zoomLens.style.display = "none";
+});

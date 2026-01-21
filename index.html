@@ -252,7 +252,7 @@
                 />
                 <button
                   type="button"
-                  class="addCompetence"
+                  class="addCompetence btn-hover"
                   style="
                     color: white;
                     background-color: #004ba8;
@@ -287,7 +287,7 @@
                 <input type="hidden" name="loisirData" id="loisirData" />
                 <button
                   type="button"
-                  class="addLoisir"
+                  class="addLoisir btn-hover"
                   style="
                     color: white;
                     background-color: #004ba8;
@@ -397,7 +397,7 @@
                 >
                   <button
                     type="button"
-                    class="addFormation"
+                    class="addFormation btn-hover"
                     style="
                       color: white;
                       background-color: #004ba8;
@@ -421,7 +421,8 @@
                   id="experienceData"
                 />
                 <h3 style="font-size: 40px; font-weight: 700; color: #4a525a">
-                  Expériences professionnelles
+                  Expériences <br />
+                  professionnelles
                 </h3>
                 <div class="d-flex flex-row gap-5">
                   <div class="d-flex flex-column">
@@ -492,7 +493,7 @@
                 >
                   <button
                     type="button"
-                    class="addExperience"
+                    class="addExperience btn-hover"
                     style="
                       color: white;
                       background-color: #004ba8;
@@ -512,6 +513,7 @@
                 class="d-flex flex-row justify-content-evenly align-items-center gap-5 w-100"
               >
                 <button
+                  class="btn-hover"
                   type="submit"
                   style="
                     color: white;
@@ -553,6 +555,8 @@
             overflow-y: auto;
             box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
             margin: 30px 0;
+            position: relative;
+            display: inline-block;
           "
         >
           <table
@@ -560,14 +564,21 @@
             style="
               #cv-preview {
                 width: 90%;
+
                 height: auto;
+
                 aspect-ratio: 210 / 297;
+
                 margin: 0 auto;
+
                 display: block;
+
                 box-shadow: 0px 0px 14px 5px rgba(0, 0, 0, 0.4);
               }
             "
           >
+            <div id="zoom-lens"></div>
+
             <tr>
               <td
                 valign="top"
@@ -581,20 +592,27 @@
                     alt="Photo de profil"
                     style="
                       width: 150px;
+
                       height: 150px;
+
                       border-radius: 50%;
+
                       object-fit: cover;
+
                       display: none;
                     "
                   />
                 </div>
+
                 <table width="100%" style="margin-bottom: 30px">
                   <tr>
                     <td>
                       <h2
                         style="
                           font-size: 18px;
+
                           border-bottom: 1px solid #ccc;
+
                           padding-bottom: 5px;
                         "
                       >
@@ -602,12 +620,15 @@
                       </h2>
                     </td>
                   </tr>
+
                   <tr>
                     <td id="telPreview" style="padding: 5px 0">(Tél)</td>
                   </tr>
+
                   <tr>
                     <td id="emailPreview" style="padding: 5px 0">(Email)</td>
                   </tr>
+
                   <tr>
                     <td id="adressePreview" style="padding: 5px 0">
                       (Adresse)
@@ -621,7 +642,9 @@
                       <h2
                         style="
                           font-size: 18px;
+
                           border-bottom: 1px solid #ccc;
+
                           padding-bottom: 5px;
                         "
                       >
@@ -629,6 +652,7 @@
                       </h2>
                     </td>
                   </tr>
+
                   <tr>
                     <td>
                       <ul
@@ -636,7 +660,9 @@
                         style="padding-left: 20px; margin: 10px 0"
                       >
                         <li>(Compétence)</li>
+
                         <li>(Compétence)</li>
+
                         <li>(Compétence)</li>
                       </ul>
                     </td>
@@ -649,7 +675,9 @@
                       <h2
                         style="
                           font-size: 18px;
+
                           border-bottom: 1px solid #ccc;
+
                           padding-bottom: 5px;
                         "
                       >
@@ -657,6 +685,7 @@
                       </h2>
                     </td>
                   </tr>
+
                   <tr>
                     <td>
                       <ul
@@ -664,7 +693,9 @@
                         style="padding-left: 20px; margin: 10px 0"
                       >
                         <li>(Loisir)</li>
+
                         <li>(Loisir)</li>
+
                         <li>(Loisir)</li>
                       </ul>
                     </td>
@@ -679,11 +710,14 @@
                       <h1
                         style="
                           margin: 0;
+
                           font-size: 32px;
+
                           text-transform: uppercase;
                         "
                       >
                         <span id="prenomPreview">(Prénom)</span>
+
                         <span id="nomPreview">(Nom)</span>
                       </h1>
                     </td>
@@ -694,6 +728,7 @@
                   <tr>
                     <td><h2>Profil</h2></td>
                   </tr>
+
                   <tr>
                     <td id="presentationPreview" style="line-height: 1.5">
                       (Paragraphe de présentation)
@@ -705,15 +740,18 @@
                   <tr>
                     <td><h2>Formations</h2></td>
                   </tr>
+
                   <tr>
                     <td>
                       <ul class="formationList" style="padding-left: 20px">
                         <li style="margin-bottom: 10px">
                           Diplôme - Établissement (Année)
                         </li>
+
                         <li style="margin-bottom: 10px">
                           Diplôme - Établissement (Année)
                         </li>
+
                         <li style="margin-bottom: 10px">
                           Diplôme - Établissement (Année)
                         </li>
@@ -728,15 +766,18 @@
                       <h2>Expériences professionnelles</h2>
                     </td>
                   </tr>
+
                   <tr>
                     <td>
                       <ul class="experienceList" style="padding-left: 20px">
                         <li style="margin-bottom: 10px">
                           Poste - Entreprise (Période)
                         </li>
+
                         <li style="margin-bottom: 10px">
                           Poste - Entreprise (Période)
                         </li>
+
                         <li style="margin-bottom: 10px">
                           Poste - Entreprise (Période)
                         </li>
