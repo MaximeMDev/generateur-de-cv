@@ -1,4 +1,4 @@
-/ Afin de pouvoir télécharger utiliser correctement ce génerateur de CV, il faut installer PHP et DOMPDF qui est la librairie PHP neccesaire au téléchargement en PDF de ce dernier.
+# Afin de pouvoir télécharger utiliser correctement ce génerateur de CV, il faut installer PHP et DOMPDF qui est la librairie PHP neccesaire au téléchargement en PDF de ce dernier.
 **Première etape installer composer:**
 https://getcomposer.org/download/
 
