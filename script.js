@@ -288,45 +288,35 @@ window.addEventListener("DOMContentLoaded", () => {
   scaleCV();
 });
 
-const zoomwrapper = document.getElementById("wrapper");
-const cvPreview = document.getElementById("cv-preview");
-const zoomLens = document.getElementById("zoom-lens");
+// ZOOM
 
-function syncZoomContent() {
-  zoomLens.innerHTML = "";
-  const clone = cvPreview.cloneNode(true);
-  clone.id = "cv-clone-id";
-  clone.classList.add("cv-clone");
-
-  clone.style.width = cvPreview.offsetWidth + "px";
-
-  zoomLens.appendChild(clone);
-  return clone;
-}
-
-zoomwrapper.addEventListener("mousemove", (e) => {
+wrapper.addEventListener("mousemove", (e) => {
   zoomLens.style.display = "block";
 
   const rect = wrapper.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
-  const lensWidth = zoomLens.offsetWidth;
-  const lensHeight = zoomLens.offsetHeight;
+  zoomLens.style.left = x - zoomLens.offsetWidth / 2 + "px";
+  zoomLens.style.top = y - zoomLens.offsetHeight / 2 + "px";
 
-  zoomLens.style.left = x - lensWidth / 2 + "px";
-  zoomLens.style.top = y - lensHeight / 2 + "px";
+  zoomLens.innerHTML = "";
+  const clone = cvPreview.cloneNode(true);
 
-  const clone = syncZoomContent();
+  const allElementsWithId = clone.querySelectorAll("[id]");
+  allElementsWithId.forEach((el) => el.removeAttribute("id"));
+  clone.removeAttribute("id");
+
+  clone.style.pointerEvents = "none";
+
   const zoomLevel = 2;
+  clone.style.width = cvPreview.offsetWidth + "px";
+  clone.style.position = "absolute";
+  clone.style.transform = `scale(${zoomLevel})`;
+  clone.style.transformOrigin = "0 0";
 
-  const scrollX = x * zoomLevel - lensWidth / 2;
-  const scrollY = y * zoomLevel - lensHeight / 2;
+  clone.style.left = `-${x * zoomLevel - zoomLens.offsetWidth / 2}px`;
+  clone.style.top = `-${y * zoomLevel - zoomLens.offsetHeight / 2}px`;
 
-  clone.style.left = `-${scrollX}px`;
-  clone.style.top = `-${scrollY}px`;
-});
-
-zoomwrapper.addEventListener("mouseleave", () => {
-  zoomLens.style.display = "none";
+  zoomLens.appendChild(clone);
 });

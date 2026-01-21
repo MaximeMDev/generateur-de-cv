@@ -133,6 +133,7 @@
                     id="nomInput"
                     name="nom"
                     placeholder="Doe"
+                    required
                   />
                 </div>
                 <div class="d-flex flex-column">
@@ -149,6 +150,7 @@
                     id="prenomInput"
                     name="prenom"
                     placeholder="John"
+                    required
                   />
                 </div>
               </div>
@@ -168,6 +170,7 @@
                     id="telInput"
                     name="tel"
                     placeholder="06 02 03 04 05"
+                    required
                   />
                 </div>
                 <div class="d-flex flex-column">
@@ -184,6 +187,7 @@
                     id="adresseInput"
                     name="adresse"
                     placeholder="Lille 59000"
+                    required
                   />
                 </div>
               </div>
@@ -203,6 +207,7 @@
                     id="emailInput"
                     name="email"
                     placeholder="johndoe@gmail.com"
+                    required
                   />
                 </div>
               </div>
@@ -224,6 +229,7 @@
                     id="presentationInput"
                     name="presentation"
                     placeholder="Je m'appelle John Doe, je suis..."
+                    required
                   ></textarea>
                 </div>
               </div>
@@ -243,6 +249,7 @@
                     type="text"
                     id="competenceInput"
                     placeholder="Autonome, appliqué..."
+                    required
                   />
                 </div>
                 <input
@@ -273,6 +280,7 @@
                 <div class="d-flex flex-column">
                   <label for="loisirInput">Centre d'intérêt</label>
                   <input
+                    required
                     type="text"
                     id="loisirInput"
                     placeholder="Lecture, Sport..."
@@ -310,6 +318,7 @@
                   id="photoInput"
                   accept="image/jpeg, image/png"
                   style="padding: 0 10px; border-radius: 5px; border: none"
+                  required
                 />
                 <input type="hidden" name="photoBase64" id="photoBase64" />
               </div>
@@ -340,6 +349,7 @@
                       type="text"
                       id="diplomeInput"
                       placeholder="Bac Pro Commerce"
+                      required
                     />
                   </div>
                   <div class="d-flex flex-column">
@@ -355,6 +365,7 @@
                       type="text"
                       id="etablissementInput"
                       placeholder="Lycée Beaupré Haubourdin"
+                      required
                     />
                   </div>
                 </div>
@@ -374,6 +385,7 @@
                       type="number"
                       id="anneeInput"
                       placeholder="2019"
+                      required
                     />
                   </div>
                   <div class="d-flex flex-column">
@@ -438,6 +450,7 @@
                       type="text"
                       id="intituleInput"
                       placeholder="Technicien vitrage"
+                      required
                     />
                   </div>
                   <div class="d-flex flex-column">
@@ -453,6 +466,7 @@
                       type="text"
                       id="entrepriseInput"
                       placeholder="Carglass"
+                      required
                     />
                   </div>
                 </div>
@@ -470,6 +484,7 @@
                       type="text"
                       id="periodeInput"
                       placeholder="Janvier 2022 - Décembre 2024"
+                      required
                     />
                   </div>
                   <div class="d-flex flex-column">
@@ -555,7 +570,7 @@
             overflow-y: auto;
             box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
             margin: 30px 0;
-            position: relative;
+            position: sticky;
             display: inline-block;
           "
         >
@@ -570,8 +585,6 @@
                 aspect-ratio: 210 / 297;
 
                 margin: 0 auto;
-
-                display: block;
 
                 box-shadow: 0px 0px 14px 5px rgba(0, 0, 0, 0.4);
               }
