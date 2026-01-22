@@ -1,5 +1,4 @@
 <?php
-// cv.php
 $theme = $_POST['styleActive'] ?? '0';
 
 if ($theme === '1') {

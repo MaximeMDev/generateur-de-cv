@@ -116,7 +116,12 @@
 }
 
 #wrapper {
-  cursor: crosshair;
+  cursor: default;
+}
+
+#wrapper:has(+ div #toggleZoom:checked),
+#wrapper {
+  transition: cursor 0.2s;
 }
 
 #zoom-lens {

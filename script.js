@@ -290,7 +290,23 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // ZOOM
 
+const toggleZoom = document.getElementById("toggleZoom");
+const zoomLens = document.getElementById("zoom-lens");
+const cvPreview = document.getElementById("cv-preview");
+
+function disableZoom() {
+  zoomLens.style.display = "none";
+  zoomLens.innerHTML = "";
+  wrapper.style.cursor = "default";
+}
+
 wrapper.addEventListener("mousemove", (e) => {
+  if (!toggleZoom.checked) {
+    disableZoom();
+    return;
+  }
+
+  wrapper.style.cursor = "crosshair";
   zoomLens.style.display = "block";
 
   const rect = wrapper.getBoundingClientRect();
@@ -303,10 +319,8 @@ wrapper.addEventListener("mousemove", (e) => {
   zoomLens.innerHTML = "";
   const clone = cvPreview.cloneNode(true);
 
-  const allElementsWithId = clone.querySelectorAll("[id]");
-  allElementsWithId.forEach((el) => el.removeAttribute("id"));
+  clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
   clone.removeAttribute("id");
-
   clone.style.pointerEvents = "none";
 
   const zoomLevel = 2;
@@ -314,9 +328,18 @@ wrapper.addEventListener("mousemove", (e) => {
   clone.style.position = "absolute";
   clone.style.transform = `scale(${zoomLevel})`;
   clone.style.transformOrigin = "0 0";
-
   clone.style.left = `-${x * zoomLevel - zoomLens.offsetWidth / 2}px`;
   clone.style.top = `-${y * zoomLevel - zoomLens.offsetHeight / 2}px`;
 
   zoomLens.appendChild(clone);
 });
+
+toggleZoom.addEventListener("change", () => {
+  if (!toggleZoom.checked) {
+    disableZoom();
+  } else {
+    wrapper.style.cursor = "crosshair";
+  }
+});
+
+wrapper.addEventListener("mouseleave", disableZoom);
