@@ -24,8 +24,10 @@
 
 #cv-preview {
   aspect-ratio: 210 / 297;
-  margin: 0 auto;
   color: #333333;
+  height: auto;
+  aspect-ratio: 210 / 297;
+  margin: 0 auto;
 }
 
 #firstCol {
